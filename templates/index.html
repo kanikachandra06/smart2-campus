@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartCampus – Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="login-page">
+
+<div class="login-bg">
+  <div class="bg-orb orb1"></div>
+  <div class="bg-orb orb2"></div>
+  <div class="bg-orb orb3"></div>
+</div>
+
+<div class="login-wrapper">
+  <div class="login-brand">
+    <div class="brand-icon">🎓</div>
+    <h1 class="brand-name">SmartCampus</h1>
+    <p class="brand-tagline">Student Daily Life & Navigation System</p>
+  </div>
+
+  <!-- Role Selector -->
+  <div class="role-tabs">
+    <button class="role-tab active" onclick="switchRole('student')" id="tab-student">
+      <span class="tab-icon">👨‍🎓</span> Student
+    </button>
+    <button class="role-tab" onclick="switchRole('teacher')" id="tab-teacher">
+      <span class="tab-icon">👨‍🏫</span> Teacher
+    </button>
+  </div>
+
+  <!-- Student Login -->
+  <div class="login-card" id="form-student">
+    <h2 class="form-title">Student Login</h2>
+    <p class="form-sub">Enter your name and roll number to continue</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="s-name" placeholder="e.g. Arjun Sharma" autocomplete="off"/>
+    </div>
+    <div class="form-group">
+      <label>Roll Number</label>
+      <input type="text" id="s-roll" placeholder="e.g. MCA2401" autocomplete="off"/>
+    </div>
+    <div class="error-box" id="s-error"></div>
+    <button class="btn-login" onclick="loginStudent()">
+      <span id="s-btn-text">Login as Student</span>
+    </button>
+    
+      
+  
+  </div>
+
+  <!-- Teacher Login -->
+  <div class="login-card hidden" id="form-teacher">
+    <h2 class="form-title">Teacher Login</h2>
+    <p class="form-sub">Enter your name and teacher ID to continue</p>
+    <div class="form-group">
+      <label>Full Name</label>
+      <input type="text" id="t-name" placeholder="e.g. Prof. R.K. Sharma" autocomplete="off"/>
+    </div>
+    <div class="form-group">
+      <label>Teacher ID</label>
+      <input type="text" id="t-id" placeholder="e.g. TCH001" autocomplete="off"/>
+    </div>
+    <div class="error-box" id="t-error"></div>
+    <button class="btn-login" onclick="loginTeacher()">
+      <span id="t-btn-text">Login as Teacher</span>
+    </button>
+    <div class="demo-hint">
+      <strong>Demo:</strong> Prof. R.K. Sharma / TCH001 &nbsp;|&nbsp; Prof. Meena Joshi / TCH002
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/auth.js"></script>
+</body>
+</html>

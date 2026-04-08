@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartCampus – Teacher Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="dashboard-page">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-icon-sm">🎓</span>
+    <span class="sidebar-title">SmartCampus</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-item active" onclick="showSection('dashboard')" data-section="dashboard">
+      <span class="nav-icon">🏠</span><span>Dashboard</span>
+    </a>
+    <a class="nav-item" onclick="showSection('students')" data-section="students">
+      <span class="nav-icon">👥</span><span>Students</span>
+    </a>
+    <a class="nav-item" onclick="showSection('attendance')" data-section="attendance">
+      <span class="nav-icon">📋</span><span>Attendance</span>
+    </a>
+    <a class="nav-item" onclick="showSection('timetable')" data-section="timetable">
+      <span class="nav-icon">📅</span><span>Timetable</span>
+    </a>
+    <a class="nav-item" onclick="showSection('notifications')" data-section="notifications">
+      <span class="nav-icon">📢</span><span>Notifications</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+  <header class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-user">
+      <span class="user-badge teacher-badge">Teacher</span>
+      <span id="user-name-top">Loading...</span>
+    </div>
+  </header>
+
+  <div class="content-area">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="section active">
+      <div class="section-header">
+        <h2>Welcome, <span id="teacher-name">—</span> 👋</h2>
+        <p class="section-sub">Teacher Control Panel</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-blue">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value" id="dash-students">—</div>
+          <div class="stat-label">Total Students</div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-icon">📢</div>
+          <div class="stat-value" id="dash-notifs">—</div>
+          <div class="stat-label">Notifications</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">📢 Recent Notifications</div>
+        <div id="t-dash-notif-list">Loading...</div>
+      </div>
+    </section>
+
+    <!-- STUDENTS -->
+    <section id="sec-students" class="section">
+      <div class="section-header">
+        <h2>👥 Student List</h2>
+        <p class="section-sub">All enrolled students</p>
+      </div>
+      <div id="students-content">
+        <div class="loading-spinner">Loading students...</div>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE MANAGEMENT -->
+    <section id="sec-attendance" class="section">
+      <div class="section-header">
+        <h2>📋 Manage Attendance</h2>
+        <p class="section-sub">Add or update student attendance records</p>
+      </div>
+
+      <div class="card form-card">
+        <div class="card-header">Mark / Update Attendance</div>
+        <div class="attendance-form">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Student</label>
+              <select id="att-student">
+                <option value="">Select student...</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Subject</label>
+              <input type="text" id="att-subject" placeholder="e.g. Data Structures"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Total Classes</label>
+              <input type="number" id="att-total" min="0" placeholder="40"/>
+            </div>
+            <div class="form-group">
+              <label>Attended Classes</label>
+              <input type="number" id="att-attended" min="0" placeholder="36"/>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button class="btn-primary" onclick="submitAttendance('POST')">➕ Add New</button>
+            <button class="btn-secondary" onclick="submitAttendance('PUT')">✏️ Update Existing</button>
+          </div>
+          <div class="msg-box" id="att-msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE -->
+    <section id="sec-timetable" class="section">
+      <div class="section-header">
+        <h2>📅 Weekly Timetable</h2>
+        <p class="section-sub">Class schedule overview</p>
+      </div>
+      <div id="t-timetable-content">
+        <div class="loading-spinner">Loading timetable...</div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS MANAGEMENT -->
+    <section id="sec-notifications" class="section">
+      <div class="section-header">
+        <h2>📢 Post Notification</h2>
+        <p class="section-sub">Broadcast announcements to all students</p>
+      </div>
+
+      <div class="card form-card">
+        <div class="card-header">New Announcement</div>
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="notif-title" placeholder="e.g. Exam Schedule Released"/>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="notif-msg" rows="4" placeholder="Write the full notification message here..."></textarea>
+        </div>
+        <button class="btn-primary" onclick="postNotification()">📤 Post Notification</button>
+        <div class="msg-box" id="notif-result"></div>
+      </div>
+
+      <div class="card" style="margin-top:1.5rem;">
+        <div class="card-header">📜 All Notifications</div>
+        <div id="all-notifications">Loading...</div>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<script src="/static/js/teacher.js"></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SmartCampus – Student Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+</head>
+<body class="dashboard-page">
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <span class="brand-icon-sm">🎓</span>
+    <span class="sidebar-title">SmartCampus</span>
+  </div>
+  <nav class="sidebar-nav">
+    <a class="nav-item active" onclick="showSection('dashboard')" data-section="dashboard">
+      <span class="nav-icon">🏠</span><span>Dashboard</span>
+    </a>
+    <a class="nav-item" onclick="showSection('attendance')" data-section="attendance">
+      <span class="nav-icon">📋</span><span>Attendance</span>
+    </a>
+    <a class="nav-item" onclick="showSection('timetable')" data-section="timetable">
+      <span class="nav-icon">📅</span><span>Timetable</span>
+    </a>
+    <a class="nav-item" onclick="showSection('fees')" data-section="fees">
+      <span class="nav-icon">💰</span><span>Fees</span>
+    </a>
+    <a class="nav-item" onclick="showSection('notifications')" data-section="notifications">
+      <span class="nav-icon">🔔</span><span>Notifications</span>
+    </a>
+    <a class="nav-item" onclick="showSection('navigation')" data-section="navigation">
+      <span class="nav-icon">🗺️</span><span>Navigation</span>
+    </a>
+  </nav>
+  <div class="sidebar-footer">
+    <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+  <header class="topbar">
+    <button class="hamburger" onclick="toggleSidebar()">☰</button>
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-user">
+      <span class="user-badge student-badge">Student</span>
+      <span id="user-name-top">Loading...</span>
+    </div>
+  </header>
+
+  <div class="content-area">
+
+    <!-- DASHBOARD SECTION -->
+    <section id="sec-dashboard" class="section active">
+      <div class="section-header">
+        <h2>Welcome back, <span id="student-name">—</span> 👋</h2>
+        <p class="section-sub" id="student-info">Loading your info...</p>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card stat-blue">
+          <div class="stat-icon">📊</div>
+          <div class="stat-value" id="dash-attendance">—%</div>
+          <div class="stat-label">Avg Attendance</div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-icon">📚</div>
+          <div class="stat-value" id="dash-subjects">—</div>
+          <div class="stat-label">Total Subjects</div>
+        </div>
+        <div class="stat-card stat-orange">
+          <div class="stat-icon">🔔</div>
+          <div class="stat-value" id="dash-notif">—</div>
+          <div class="stat-label">Notifications</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header">📢 Recent Notifications</div>
+        <div id="dash-notif-list" class="notif-preview-list">Loading...</div>
+      </div>
+    </section>
+
+    <!-- ATTENDANCE SECTION -->
+    <section id="sec-attendance" class="section">
+      <div class="section-header">
+        <h2>📋 My Attendance</h2>
+        <p class="section-sub">Subject-wise attendance overview</p>
+      </div>
+      <div id="attendance-content">
+        <div class="loading-spinner">Loading attendance data...</div>
+      </div>
+    </section>
+
+    <!-- TIMETABLE SECTION -->
+    <section id="sec-timetable" class="section">
+      <div class="section-header">
+        <h2>📅 Weekly Timetable</h2>
+        <p class="section-sub">Today is highlighted in blue</p>
+      </div>
+      <div id="timetable-content">
+        <div class="loading-spinner">Loading timetable...</div>
+      </div>
+    </section>
+
+    <!-- FEES SECTION -->
+    <section id="sec-fees" class="section">
+      <div class="section-header">
+        <h2>💰 Fee Details</h2>
+        <p class="section-sub">Your fee payment status</p>
+      </div>
+      <div id="fees-content">
+        <div class="loading-spinner">Loading fee details...</div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS SECTION -->
+    <section id="sec-notifications" class="section">
+      <div class="section-header">
+        <h2>🔔 Notifications</h2>
+        <p class="section-sub">Latest announcements from teachers</p>
+      </div>
+      <div id="notifications-content">
+        <div class="loading-spinner">Loading notifications...</div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION SECTION -->
+    <section id="sec-navigation" class="section">
+      <div class="section-header">
+        <h2>🗺️ Campus Navigation</h2>
+        <p class="section-sub">Find your way around campus</p>
+      </div>
+      <div class="nav-search-card card">
+        <div class="nav-form">
+          <div class="form-group">
+            <label>From Location</label>
+            <select id="nav-from"><option value="">Select starting point...</option></select>
+          </div>
+          <div class="nav-arrow">→</div>
+          <div class="form-group">
+            <label>To Location</label>
+            <select id="nav-to"><option value="">Select destination...</option></select>
+          </div>
+          <button class="btn-primary" onclick="findRoute()">🔍 Find Route</button>
+        </div>
+      </div>
+      <div id="navigation-result"></div>
+    </section>
+
+  </div>
+</main>
+
+<script src="/static/js/student.js"></script>
+</body>
+</html>
