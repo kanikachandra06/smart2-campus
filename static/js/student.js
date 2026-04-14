@@ -47,8 +47,8 @@ async function loadDashboard() {
     } else {
       list.innerHTML = data.recent_notifications.map(n => `
         <div class="notif-card" style="margin-bottom:0.6rem;">
-          <div class="notif-title">${n.title}</div>
-          <div class="notif-date">🕐 ${n.date}</div>
+          <div class="notif-title"><i class="ri-notification-3-line" style="margin-right: 5px;"></i>${n.title}</div>
+          <div class="notif-date"><i class="ri-time-line" style="margin-right: 5px;"></i> ${n.date}</div>
         </div>`).join("");
     }
   } catch (e) {
@@ -75,11 +75,11 @@ async function loadAttendance() {
       return `
         <div class="att-card">
           <div class="att-top">
-            <div class="att-subject">${a.subject}</div>
+            <div class="att-subject"><i class="ri-book-mark-line"></i> ${a.subject}</div>
             <span class="att-badge ${badgeClass}">${a.status}</span>
           </div>
           <div class="att-stats">
-            <span>📅 ${a.attended_classes} / ${a.total_classes} classes</span>
+            <span><i class="ri-calendar-check-line"></i> ${a.attended_classes} / ${a.total_classes} classes</span>
           </div>
           <div style="display:flex;align-items:center;gap:1rem;">
             <div style="flex:1;">
@@ -138,12 +138,12 @@ function renderSlots(day) {
   if (!slots.length) return `<p style="color:var(--gray-400);padding:1rem 0;">No classes scheduled.</p>`;
   return `<div class="timetable-slots">${slots.map(s => `
     <div class="slot-card">
-      <div class="slot-time">⏰ ${s.time_slot}</div>
+      <div class="slot-time"><i class="ri-time-line"></i> ${s.time_slot}</div>
       <div class="slot-info">
         <div class="slot-subject">${s.subject}</div>
-        <div class="slot-meta">👨‍🏫 ${s.teacher}</div>
+        <div class="slot-meta"><i class="ri-user-star-line"></i> ${s.teacher}</div>
       </div>
-      <div class="slot-room">${s.room}</div>
+      <div class="slot-room"><i class="ri-map-pin-line"></i> ${s.room}</div>
     </div>`).join("")}</div>`;
 }
 
@@ -193,9 +193,9 @@ async function loadNotifications() {
     }
     el.innerHTML = `<div class="notif-list">${data.notifications.map(n => `
       <div class="notif-card">
-        <div class="notif-title">📢 ${n.title}</div>
+        <div class="notif-title"><i class="ri-notification-3-line"></i> ${n.title}</div>
         <div class="notif-msg">${n.message}</div>
-        <div class="notif-date">🕐 ${n.date}</div>
+        <div class="notif-date"><i class="ri-time-line"></i> ${n.date}</div>
       </div>`).join("")}</div>`;
   } catch (e) {
     el.innerHTML = `<p style="color:var(--red);">Failed to load notifications.</p>`;
@@ -235,7 +235,7 @@ async function findRoute() {
     const steps = data.route.steps.split("|");
     el.innerHTML = `
       <div class="route-card card">
-        <div class="route-header">🗺️ Route: ${data.route.from_location} → ${data.route.to_location}</div>
+        <div class="route-header"><i class="ri-route-line"></i> Route: ${data.route.from_location} → ${data.route.to_location}</div>
         <div class="route-steps">
           ${steps.map((s, i) => `
             <div class="step-item">

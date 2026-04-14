@@ -38,8 +38,8 @@ async function loadDashboard() {
     const list = document.getElementById("t-dash-notif-list");
     list.innerHTML = data.recent_notifications.map(n => `
       <div class="notif-card" style="margin-bottom:0.6rem;">
-        <div class="notif-title">${n.title}</div>
-        <div class="notif-date">🕐 ${n.date}</div>
+        <div class="notif-title"><i class="ri-notification-3-line"></i> ${n.title}</div>
+        <div class="notif-date"><i class="ri-time-line"></i> ${n.date}</div>
       </div>`).join("") || `<p style="color:var(--gray-400);font-size:0.88rem;">No notifications yet.</p>`;
   } catch (e) {
     console.error(e);
@@ -163,12 +163,12 @@ function renderSlots(day) {
   if (!slots.length) return `<p style="color:var(--gray-400);padding:1rem 0;">No classes scheduled.</p>`;
   return `<div class="timetable-slots">${slots.map(s => `
     <div class="slot-card">
-      <div class="slot-time">⏰ ${s.time_slot}</div>
+      <div class="slot-time"><i class="ri-time-line"></i> ${s.time_slot}</div>
       <div class="slot-info">
         <div class="slot-subject">${s.subject}</div>
-        <div class="slot-meta">👨‍🏫 ${s.teacher}</div>
+        <div class="slot-meta"><i class="ri-user-star-line"></i> ${s.teacher}</div>
       </div>
-      <div class="slot-room">${s.room}</div>
+      <div class="slot-room"><i class="ri-map-pin-line"></i> ${s.room}</div>
     </div>`).join("")}</div>`;
 }
 
@@ -180,9 +180,9 @@ async function loadNotifications() {
     const data = await res.json();
     el.innerHTML = data.notifications.map(n => `
       <div class="notif-card" style="margin-bottom:0.6rem;">
-        <div class="notif-title">📢 ${n.title}</div>
+        <div class="notif-title"><i class="ri-notification-3-line"></i> ${n.title}</div>
         <div class="notif-msg">${n.message}</div>
-        <div class="notif-date">🕐 ${n.date}</div>
+        <div class="notif-date"><i class="ri-time-line"></i> ${n.date}</div>
       </div>`).join("") || `<p style="color:var(--gray-400);">No notifications yet.</p>`;
   } catch (e) {
     el.innerHTML = `<p style="color:var(--red);">Failed to load.</p>`;
