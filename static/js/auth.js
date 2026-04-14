@@ -18,9 +18,9 @@ function hideError(id) {
 
 async function loginStudent() {
   hideError("s-error");
-  const name = document.getElementById("s-name").value.trim();
   const roll = document.getElementById("s-roll").value.trim();
-  if (!name || !roll) return showError("s-error", "Please fill in both fields.");
+  const password = document.getElementById("s-password").value.trim();
+  if (!roll || !password) return showError("s-error", "Please fill in both fields.");
 
   const btn = document.getElementById("s-btn-text");
   btn.textContent = "Logging in...";
@@ -29,7 +29,7 @@ async function loginStudent() {
     const res = await fetch("/login/student", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ name, roll })
+      body: JSON.stringify({ roll, password })
     });
     const data = await res.json();
     if (res.ok) {

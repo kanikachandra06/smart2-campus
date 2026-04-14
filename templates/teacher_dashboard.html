@@ -3,49 +3,64 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>SmartCampus – Teacher Dashboard</title>
+<title>SmartCampus – Admin/Teacher Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 <link rel="stylesheet" href="/static/css/style.css"/>
 </head>
-<body class="dashboard-page">
+<body class="dashboard-page modern-erp">
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-brand">
-    <span class="brand-icon-sm">🎓</span>
-    <span class="sidebar-title">SmartCampus</span>
+    <div class="brand-icon-bg"><i class="ri-shield-user-fill"></i></div>
+    <div class="brand-text">
+      <span class="sidebar-title">SmartCampus</span>
+      <span class="sidebar-subtitle">Administration</span>
+    </div>
   </div>
+  <div class="sidebar-menu-label">MANAGEMENT</div>
   <nav class="sidebar-nav">
     <a class="nav-item active" onclick="showSection('dashboard')" data-section="dashboard">
-      <span class="nav-icon">🏠</span><span>Dashboard</span>
+      <i class="ri-dashboard-line nav-icon"></i><span>Admin Area</span>
     </a>
     <a class="nav-item" onclick="showSection('students')" data-section="students">
-      <span class="nav-icon">👥</span><span>Students</span>
+      <i class="ri-parent-line nav-icon"></i><span>Student Directory</span>
     </a>
     <a class="nav-item" onclick="showSection('attendance')" data-section="attendance">
-      <span class="nav-icon">📋</span><span>Attendance</span>
+      <i class="ri-calendar-todo-fill nav-icon"></i><span>Record Attendance</span>
     </a>
     <a class="nav-item" onclick="showSection('timetable')" data-section="timetable">
-      <span class="nav-icon">📅</span><span>Timetable</span>
+      <i class="ri-calendar-event-line nav-icon"></i><span>Master Schedule</span>
     </a>
     <a class="nav-item" onclick="showSection('notifications')" data-section="notifications">
-      <span class="nav-icon">📢</span><span>Notifications</span>
+      <i class="ri-megaphone-line nav-icon"></i><span>Announcements</span>
     </a>
   </nav>
   <div class="sidebar-footer">
-    <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+    <button class="btn-logout" onclick="logout()"><i class="ri-logout-box-r-line"></i> Logout</button>
   </div>
 </aside>
 
 <!-- MAIN CONTENT -->
 <main class="main-content">
   <header class="topbar">
-    <button class="hamburger" onclick="toggleSidebar()">☰</button>
-    <div class="topbar-title" id="page-title">Dashboard</div>
-    <div class="topbar-user">
-      <span class="user-badge teacher-badge">Teacher</span>
-      <span id="user-name-top">Loading...</span>
+    <button class="hamburger" onclick="toggleSidebar()"><i class="ri-menu-line"></i></button>
+    <div class="topbar-search">
+      <i class="ri-search-line"></i>
+      <input type="text" placeholder="Search records, students...">
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn"><i class="ri-notification-3-line"></i></button>
+      <button class="icon-btn"><i class="ri-settings-4-line"></i></button>
+      <div class="topbar-user">
+        <div class="user-avatar admin-bg"><i class="ri-admin-fill"></i></div>
+        <div class="user-info">
+          <span class="user-name" id="user-name-top">Loading...</span>
+          <span class="user-role teacher-role">Faculty/Admin</span>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -54,73 +69,93 @@
     <!-- DASHBOARD -->
     <section id="sec-dashboard" class="section active">
       <div class="section-header">
-        <h2>Welcome, <span id="teacher-name">—</span> 👋</h2>
-        <p class="section-sub">Teacher Control Panel</p>
+        <h2 class="erp-title">Management Console</h2>
+        <p class="erp-subtitle">Welcome back, <span id="teacher-name">—</span></p>
       </div>
+      
       <div class="stats-grid">
-        <div class="stat-card stat-blue">
-          <div class="stat-icon">👥</div>
-          <div class="stat-value" id="dash-students">—</div>
-          <div class="stat-label">Total Students</div>
+        <div class="erp-stat-card primary">
+          <div class="stat-icon-wrap"><i class="ri-group-fill"></i></div>
+          <div class="stat-details">
+            <div class="stat-label">Total Enrollment</div>
+            <div class="stat-value" id="dash-students">—</div>
+          </div>
+          <div class="stat-trend active"><i class="ri-check-double-line"></i> Active</div>
         </div>
-        <div class="stat-card stat-green">
-          <div class="stat-icon">📢</div>
-          <div class="stat-value" id="dash-notifs">—</div>
-          <div class="stat-label">Notifications</div>
+        <div class="erp-stat-card success">
+          <div class="stat-icon-wrap"><i class="ri-broadcast-fill"></i></div>
+          <div class="stat-details">
+            <div class="stat-label">System Bulletins</div>
+            <div class="stat-value" id="dash-notifs">—</div>
+          </div>
+          <div class="stat-trend neutral">Published</div>
         </div>
       </div>
-      <div class="card">
-        <div class="card-header">📢 Recent Notifications</div>
-        <div id="t-dash-notif-list">Loading...</div>
+
+      <div class="dashboard-grid">
+        <div class="card erp-card span-2">
+          <div class="card-header flex-between">
+            <span><i class="ri-history-line"></i> Notice Board History</span>
+            <button class="btn-text" onclick="showSection('notifications')">Manage</button>
+          </div>
+          <div id="t-dash-notif-list" class="erp-notif-list">Loading...</div>
+        </div>
       </div>
     </section>
 
     <!-- STUDENTS -->
     <section id="sec-students" class="section">
-      <div class="section-header">
-        <h2>👥 Student List</h2>
-        <p class="section-sub">All enrolled students</p>
+      <div class="section-header flex-between">
+        <div>
+          <h2 class="erp-title">Student Directory</h2>
+          <p class="erp-subtitle">Comprehensive list of enrolled students</p>
+        </div>
+        <button class="btn-primary"><i class="ri-user-add-line"></i> Add Student</button>
       </div>
-      <div id="students-content">
-        <div class="loading-spinner">Loading students...</div>
+      <div class="card erp-card no-pad">
+        <div id="students-content">
+          <div class="loading-spinner"><i class="ri-loader-4-line spin"></i> Loading registry...</div>
+        </div>
       </div>
     </section>
 
     <!-- ATTENDANCE MANAGEMENT -->
     <section id="sec-attendance" class="section">
       <div class="section-header">
-        <h2>📋 Manage Attendance</h2>
-        <p class="section-sub">Add or update student attendance records</p>
+        <h2 class="erp-title">Attendance Registry</h2>
+        <p class="erp-subtitle">Log daily attendance for students</p>
       </div>
 
-      <div class="card form-card">
-        <div class="card-header">Mark / Update Attendance</div>
+      <div class="card erp-card erp-form">
+        <div class="card-header">
+          <span><i class="ri-edit-2-fill"></i> Edit Academic Record</span>
+        </div>
         <div class="attendance-form">
           <div class="form-row">
             <div class="form-group">
-              <label>Student</label>
-              <select id="att-student">
-                <option value="">Select student...</option>
+              <label><i class="ri-user-smile-line"></i> Scholar</label>
+              <select id="att-student" class="erp-select">
+                <option value="">Select student from registry...</option>
               </select>
             </div>
             <div class="form-group">
-              <label>Subject</label>
-              <input type="text" id="att-subject" placeholder="e.g. Data Structures"/>
+              <label><i class="ri-book-read-line"></i> Course Module</label>
+              <input type="text" id="att-subject" placeholder="e.g. Data Structures" class="erp-input"/>
             </div>
           </div>
           <div class="form-row">
             <div class="form-group">
-              <label>Total Classes</label>
-              <input type="number" id="att-total" min="0" placeholder="40"/>
+              <label><i class="ri-calculator-line"></i> Total Sessions</label>
+              <input type="number" id="att-total" min="0" placeholder="40" class="erp-input"/>
             </div>
             <div class="form-group">
-              <label>Attended Classes</label>
-              <input type="number" id="att-attended" min="0" placeholder="36"/>
+              <label><i class="ri-user-check-line"></i> Sessions Attended</label>
+              <input type="number" id="att-attended" min="0" placeholder="36" class="erp-input"/>
             </div>
           </div>
-          <div class="form-actions">
-            <button class="btn-primary" onclick="submitAttendance('POST')">➕ Add New</button>
-            <button class="btn-secondary" onclick="submitAttendance('PUT')">✏️ Update Existing</button>
+          <div class="form-actions mt-4">
+            <button class="btn-primary btn-large" onclick="submitAttendance('POST')"><i class="ri-add-circle-fill"></i> Create Entry</button>
+            <button class="btn-secondary btn-large" onclick="submitAttendance('PUT')"><i class="ri-refresh-line"></i> Overwrite Record</button>
           </div>
           <div class="msg-box" id="att-msg"></div>
         </div>
@@ -130,38 +165,46 @@
     <!-- TIMETABLE -->
     <section id="sec-timetable" class="section">
       <div class="section-header">
-        <h2>📅 Weekly Timetable</h2>
-        <p class="section-sub">Class schedule overview</p>
+        <h2 class="erp-title">Master Timetable</h2>
+        <p class="erp-subtitle">Allocations and scheduling</p>
       </div>
-      <div id="t-timetable-content">
-        <div class="loading-spinner">Loading timetable...</div>
+      <div class="card erp-card no-pad">
+        <div id="t-timetable-content">
+          <div class="loading-spinner"><i class="ri-loader-4-line spin"></i> Retrieving schedules...</div>
+        </div>
       </div>
     </section>
 
     <!-- NOTIFICATIONS MANAGEMENT -->
     <section id="sec-notifications" class="section">
       <div class="section-header">
-        <h2>📢 Post Notification</h2>
-        <p class="section-sub">Broadcast announcements to all students</p>
+        <h2 class="erp-title">Campus Communications</h2>
+        <p class="erp-subtitle">Create and distribute alerts</p>
       </div>
 
-      <div class="card form-card">
-        <div class="card-header">New Announcement</div>
-        <div class="form-group">
-          <label>Title</label>
-          <input type="text" id="notif-title" placeholder="e.g. Exam Schedule Released"/>
+      <div class="card erp-card erp-form">
+        <div class="card-header">
+          <span><i class="ri-send-plane-fill"></i> Compose Bulletin</span>
         </div>
         <div class="form-group">
-          <label>Message</label>
-          <textarea id="notif-msg" rows="4" placeholder="Write the full notification message here..."></textarea>
+          <label>Subject Title</label>
+          <input type="text" id="notif-title" placeholder="e.g. Fall Semesters Examinations" class="erp-input"/>
         </div>
-        <button class="btn-primary" onclick="postNotification()">📤 Post Notification</button>
+        <div class="form-group">
+          <label>Message Content</label>
+          <textarea id="notif-msg" rows="4" placeholder="Detail the announcement..." class="erp-input"></textarea>
+        </div>
+        <div class="mt-4">
+          <button class="btn-primary btn-large" onclick="postNotification()"><i class="ri-broadcast-line"></i> Broadcast Now</button>
+        </div>
         <div class="msg-box" id="notif-result"></div>
       </div>
 
-      <div class="card" style="margin-top:1.5rem;">
-        <div class="card-header">📜 All Notifications</div>
-        <div id="all-notifications">Loading...</div>
+      <div class="card erp-card no-pad mt-5">
+        <div class="card-header border-b pad-6">
+          <span><i class="ri-archive-line"></i> Bulletin Log</span>
+        </div>
+        <div id="all-notifications" class="pad-6">Loading history...</div>
       </div>
     </section>
 

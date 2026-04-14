@@ -36,14 +36,14 @@
   <!-- Student Login -->
   <div class="login-card" id="form-student">
     <h2 class="form-title">Student Login</h2>
-    <p class="form-sub">Enter your name and roll number to continue</p>
-    <div class="form-group">
-      <label>Full Name</label>
-      <input type="text" id="s-name" placeholder="e.g. Arjun Sharma" autocomplete="off"/>
-    </div>
+    <p class="form-sub">Enter your roll number and password to continue</p>
     <div class="form-group">
       <label>Roll Number</label>
       <input type="text" id="s-roll" placeholder="e.g. MCA2401" autocomplete="off"/>
+    </div>
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" id="s-password" placeholder="Enter your password" autocomplete="off"/>
     </div>
     <div class="error-box" id="s-error"></div>
     <button class="btn-login" onclick="loginStudent()">

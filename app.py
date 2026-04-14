@@ -1,5 +1,6 @@
 from flask import Flask, request, jsonify, session, redirect, url_for, render_template
-from database import init_db, get_db
+from database import init_db, get_db, migrate_db
+from werkzeug.security import check_password_hash
 from datetime import datetime
 import functools
 
@@ -49,19 +50,19 @@ def teacher_dashboard_page():
 @app.route("/login/student", methods=["POST"])
 def login_student():
     data = request.get_json()
-    name = data.get("name", "").strip()
     roll = data.get("roll", "").strip()
+    password = data.get("password", "").strip()
 
-    if not name or not roll:
-        return jsonify({"error": "Name and Roll Number are required."}), 400
+    if not roll or not password:
+        return jsonify({"error": "Roll Number and Password are required."}), 400
 
     db = get_db()
     student = db.execute(
-        "SELECT * FROM students WHERE LOWER(name)=LOWER(?) AND roll=?", (name, roll)
+        "SELECT * FROM students WHERE roll=?", (roll,)
     ).fetchone()
 
-    if not student:
-        return jsonify({"error": "Invalid credentials. Check name or roll number."}), 401
+    if not student or not check_password_hash(student["password"], password):
+        return jsonify({"error": "Invalid roll number or password."}), 401
 
     session["user_id"] = student["id"]
     session["role"] = "student"
@@ -309,6 +310,7 @@ def teacher_timetable():
 
 if __name__ == "__main__":
     init_db()
+    migrate_db()
     print("\n✅ SmartCampus Server Running!")
     print("🌐 Open: http://127.0.0.1:5000\n")
     app.run(debug=True, port=5000)

@@ -5,50 +5,64 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>SmartCampus – Student Dashboard</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/remixicon@3.5.0/fonts/remixicon.css" rel="stylesheet">
 <link rel="stylesheet" href="/static/css/style.css"/>
 </head>
-<body class="dashboard-page">
+<body class="dashboard-page modern-erp">
 
 <!-- SIDEBAR -->
 <aside class="sidebar" id="sidebar">
   <div class="sidebar-brand">
-    <span class="brand-icon-sm">🎓</span>
-    <span class="sidebar-title">SmartCampus</span>
+    <div class="brand-icon-bg"><i class="ri-graduation-cap-fill"></i></div>
+    <div class="brand-text">
+      <span class="sidebar-title">SmartCampus</span>
+      <span class="sidebar-subtitle">Enterprise System</span>
+    </div>
   </div>
+  <div class="sidebar-menu-label">MENU</div>
   <nav class="sidebar-nav">
     <a class="nav-item active" onclick="showSection('dashboard')" data-section="dashboard">
-      <span class="nav-icon">🏠</span><span>Dashboard</span>
+      <i class="ri-dashboard-line nav-icon"></i><span>Dashboard</span>
     </a>
     <a class="nav-item" onclick="showSection('attendance')" data-section="attendance">
-      <span class="nav-icon">📋</span><span>Attendance</span>
+      <i class="ri-calendar-check-line nav-icon"></i><span>Attendance</span>
     </a>
     <a class="nav-item" onclick="showSection('timetable')" data-section="timetable">
-      <span class="nav-icon">📅</span><span>Timetable</span>
+      <i class="ri-time-line nav-icon"></i><span>Timetable</span>
     </a>
     <a class="nav-item" onclick="showSection('fees')" data-section="fees">
-      <span class="nav-icon">💰</span><span>Fees</span>
+      <i class="ri-wallet-3-line nav-icon"></i><span>Fees</span>
     </a>
     <a class="nav-item" onclick="showSection('notifications')" data-section="notifications">
-      <span class="nav-icon">🔔</span><span>Notifications</span>
+      <i class="ri-notification-3-line nav-icon"></i><span>Notifications</span>
     </a>
     <a class="nav-item" onclick="showSection('navigation')" data-section="navigation">
-      <span class="nav-icon">🗺️</span><span>Navigation</span>
+      <i class="ri-map-pin-line nav-icon"></i><span>Navigation</span>
     </a>
   </nav>
   <div class="sidebar-footer">
-    <button class="btn-logout" onclick="logout()">🚪 Logout</button>
+    <button class="btn-logout" onclick="logout()"><i class="ri-logout-box-r-line"></i> Logout</button>
   </div>
 </aside>
 
 <!-- MAIN CONTENT -->
 <main class="main-content">
   <header class="topbar">
-    <button class="hamburger" onclick="toggleSidebar()">☰</button>
-    <div class="topbar-title" id="page-title">Dashboard</div>
-    <div class="topbar-user">
-      <span class="user-badge student-badge">Student</span>
-      <span id="user-name-top">Loading...</span>
+    <button class="hamburger" onclick="toggleSidebar()"><i class="ri-menu-line"></i></button>
+    <div class="topbar-search">
+      <i class="ri-search-line"></i>
+      <input type="text" placeholder="Search across ERP...">
+    </div>
+    <div class="topbar-actions">
+      <button class="icon-btn"><i class="ri-notification-3-line"></i><span class="badge-dot"></span></button>
+      <div class="topbar-user">
+        <div class="user-avatar"><i class="ri-user-smile-fill"></i></div>
+        <div class="user-info">
+          <span class="user-name" id="user-name-top">Loading...</span>
+          <span class="user-role student-role">Student</span>
+        </div>
+      </div>
     </div>
   </header>
 
@@ -57,94 +71,128 @@
     <!-- DASHBOARD SECTION -->
     <section id="sec-dashboard" class="section active">
       <div class="section-header">
-        <h2>Welcome back, <span id="student-name">—</span> 👋</h2>
-        <p class="section-sub" id="student-info">Loading your info...</p>
+        <h2 class="erp-title">Welcome back, <span id="student-name">—</span>!</h2>
+        <p class="erp-subtitle" id="student-info">Loading your info...</p>
       </div>
+      
       <div class="stats-grid">
-        <div class="stat-card stat-blue">
-          <div class="stat-icon">📊</div>
-          <div class="stat-value" id="dash-attendance">—%</div>
-          <div class="stat-label">Avg Attendance</div>
+        <div class="erp-stat-card primary">
+          <div class="stat-icon-wrap"><i class="ri-pie-chart-2-fill"></i></div>
+          <div class="stat-details">
+            <div class="stat-label">Avg Attendance</div>
+            <div class="stat-value" id="dash-attendance">—%</div>
+          </div>
+          <div class="stat-trend positive"><i class="ri-arrow-up-line"></i> On Track</div>
         </div>
-        <div class="stat-card stat-green">
-          <div class="stat-icon">📚</div>
-          <div class="stat-value" id="dash-subjects">—</div>
-          <div class="stat-label">Total Subjects</div>
+        <div class="erp-stat-card success">
+          <div class="stat-icon-wrap"><i class="ri-book-open-fill"></i></div>
+          <div class="stat-details">
+            <div class="stat-label">Enrolled Subjects</div>
+            <div class="stat-value" id="dash-subjects">—</div>
+          </div>
+          <div class="stat-trend neutral">Current Semester</div>
         </div>
-        <div class="stat-card stat-orange">
-          <div class="stat-icon">🔔</div>
-          <div class="stat-value" id="dash-notif">—</div>
-          <div class="stat-label">Notifications</div>
+        <div class="erp-stat-card warning">
+          <div class="stat-icon-wrap"><i class="ri-message-3-fill"></i></div>
+          <div class="stat-details">
+            <div class="stat-label">New Messages</div>
+            <div class="stat-value" id="dash-notif">—</div>
+          </div>
+          <div class="stat-trend action">Action Required</div>
         </div>
       </div>
-      <div class="card">
-        <div class="card-header">📢 Recent Notifications</div>
-        <div id="dash-notif-list" class="notif-preview-list">Loading...</div>
+
+      <div class="dashboard-grid">
+        <div class="card erp-card span-2">
+          <div class="card-header flex-between">
+            <span><i class="ri-notification-badge-fill"></i> Recent Notifications</span>
+            <button class="btn-text" onclick="showSection('notifications')">View All</button>
+          </div>
+          <div id="dash-notif-list" class="erp-notif-list">Loading...</div>
+        </div>
+        
+        <div class="card erp-card">
+          <div class="card-header">
+            <span><i class="ri-calendar-event-fill"></i> Quick Links</span>
+          </div>
+          <div class="quick-links">
+            <button class="quick-link-btn" onclick="showSection('timetable')"><i class="ri-time-fill text-blue"></i> Today's Schedule</button>
+            <button class="quick-link-btn" onclick="showSection('fees')"><i class="ri-bank-card-fill text-green"></i> Fee Receipt</button>
+            <button class="quick-link-btn" onclick="showSection('navigation')"><i class="ri-compass-3-fill text-orange"></i> Find Building</button>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ATTENDANCE SECTION -->
     <section id="sec-attendance" class="section">
-      <div class="section-header">
-        <h2>📋 My Attendance</h2>
-        <p class="section-sub">Subject-wise attendance overview</p>
+      <div class="section-header flex-between">
+        <div>
+          <h2 class="erp-title">Attendance Overview</h2>
+          <p class="erp-subtitle">Academic Year 2024-25</p>
+        </div>
+        <button class="btn-outline"><i class="ri-download-line"></i> Export PDF</button>
       </div>
       <div id="attendance-content">
-        <div class="loading-spinner">Loading attendance data...</div>
+        <div class="loading-spinner"><i class="ri-loader-4-line spin"></i> Loading attendance data...</div>
       </div>
     </section>
 
     <!-- TIMETABLE SECTION -->
     <section id="sec-timetable" class="section">
-      <div class="section-header">
-        <h2>📅 Weekly Timetable</h2>
-        <p class="section-sub">Today is highlighted in blue</p>
+      <div class="section-header flex-between">
+        <div>
+          <h2 class="erp-title">Weekly Schedule</h2>
+          <p class="erp-subtitle">Current regular timetable</p>
+        </div>
       </div>
-      <div id="timetable-content">
-        <div class="loading-spinner">Loading timetable...</div>
+      <div class="card erp-card no-pad">
+        <div id="timetable-content">
+          <div class="loading-spinner"><i class="ri-loader-4-line spin"></i> Loading timetable...</div>
+        </div>
       </div>
     </section>
 
     <!-- FEES SECTION -->
     <section id="sec-fees" class="section">
       <div class="section-header">
-        <h2>💰 Fee Details</h2>
-        <p class="section-sub">Your fee payment status</p>
+        <h2 class="erp-title">Financial Ledger</h2>
+        <p class="erp-subtitle">Fee payment details & history</p>
       </div>
       <div id="fees-content">
-        <div class="loading-spinner">Loading fee details...</div>
+        <div class="loading-spinner"><i class="ri-loader-4-line spin"></i> Loading fee details...</div>
       </div>
     </section>
 
     <!-- NOTIFICATIONS SECTION -->
     <section id="sec-notifications" class="section">
       <div class="section-header">
-        <h2>🔔 Notifications</h2>
-        <p class="section-sub">Latest announcements from teachers</p>
+        <h2 class="erp-title">Communication Center</h2>
+        <p class="erp-subtitle">Official announcements</p>
       </div>
-      <div id="notifications-content">
-        <div class="loading-spinner">Loading notifications...</div>
+      <div id="notifications-content" class="erp-full-notifs">
+        <div class="loading-spinner"><i class="ri-loader-4-line spin"></i> Loading notifications...</div>
       </div>
     </section>
 
     <!-- NAVIGATION SECTION -->
     <section id="sec-navigation" class="section">
       <div class="section-header">
-        <h2>🗺️ Campus Navigation</h2>
-        <p class="section-sub">Find your way around campus</p>
+        <h2 class="erp-title">Campus Navigator</h2>
+        <p class="erp-subtitle">Indoor and outdoor routing</p>
       </div>
-      <div class="nav-search-card card">
-        <div class="nav-form">
+      <div class="nav-search-card card erp-card">
+        <div class="nav-form erp-form">
           <div class="form-group">
-            <label>From Location</label>
-            <select id="nav-from"><option value="">Select starting point...</option></select>
+            <label><i class="ri-map-pin-user-line"></i> From Location</label>
+            <select id="nav-from" class="erp-select"><option value="">Select starting point...</option></select>
           </div>
-          <div class="nav-arrow">→</div>
+          <div class="nav-arrow"><i class="ri-arrow-right-line"></i></div>
           <div class="form-group">
-            <label>To Location</label>
-            <select id="nav-to"><option value="">Select destination...</option></select>
+            <label><i class="ri-map-pin-2-fill"></i> To Location</label>
+            <select id="nav-to" class="erp-select"><option value="">Select destination...</option></select>
           </div>
-          <button class="btn-primary" onclick="findRoute()">🔍 Find Route</button>
+          <button class="btn-primary btn-large" onclick="findRoute()"><i class="ri-route-line"></i> Find Route</button>
         </div>
       </div>
       <div id="navigation-result"></div>

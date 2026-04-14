@@ -1,5 +1,6 @@
 import sqlite3
 from flask import g
+from werkzeug.security import generate_password_hash
 import os
 
 DATABASE = "database.db"
@@ -25,6 +26,7 @@ def init_db():
             id       INTEGER PRIMARY KEY AUTOINCREMENT,
             name     TEXT NOT NULL,
             roll     TEXT UNIQUE NOT NULL,
+            password TEXT NOT NULL,
             branch   TEXT NOT NULL,
             semester INTEGER NOT NULL
         );
@@ -78,14 +80,15 @@ def init_db():
     """)
 
     # ── SAMPLE STUDENTS ─────────────────────
+    # Default password = roll number (e.g. MCA2401)
     students = [
-        ("Arjun Sharma",  "MCA2401", "MCA", 1),
-        ("Priya Patel",   "MCA2402", "MCA", 1),
-        ("Rahul Verma",   "MCA2403", "MCA", 1),
-        ("Sneha Gupta",   "MCA2404", "MCA", 2),
-        ("Vikram Singh",  "MCA2405", "MCA", 2),
+        ("Arjun Sharma",  "MCA2401", generate_password_hash("MCA2401"), "MCA", 1),
+        ("Priya Patel",   "MCA2402", generate_password_hash("MCA2402"), "MCA", 1),
+        ("Rahul Verma",   "MCA2403", generate_password_hash("MCA2403"), "MCA", 1),
+        ("Sneha Gupta",   "MCA2404", generate_password_hash("MCA2404"), "MCA", 2),
+        ("Vikram Singh",  "MCA2405", generate_password_hash("MCA2405"), "MCA", 2),
     ]
-    cursor.executemany("INSERT INTO students (name,roll,branch,semester) VALUES (?,?,?,?)", students)
+    cursor.executemany("INSERT INTO students (name,roll,password,branch,semester) VALUES (?,?,?,?,?)", students)
 
     # ── SAMPLE TEACHERS ─────────────────────
     teachers = [
@@ -206,3 +209,24 @@ def init_db():
     conn.commit()
     conn.close()
     print("✅ Database initialized with sample data!")
+
+
+def migrate_db():
+    """Add new columns to existing database without losing data."""
+    conn = sqlite3.connect(DATABASE)
+    cursor = conn.cursor()
+
+    # Check if 'password' column already exists in students
+    cursor.execute("PRAGMA table_info(students)")
+    columns = [row[1] for row in cursor.fetchall()]
+    if "password" not in columns:
+        cursor.execute("ALTER TABLE students ADD COLUMN password TEXT NOT NULL DEFAULT ''")
+        # Set each student's default password to their roll number (hashed)
+        rows = cursor.execute("SELECT id, roll FROM students").fetchall()
+        for row in rows:
+            hashed = generate_password_hash(row[1])
+            cursor.execute("UPDATE students SET password=? WHERE id=?", (hashed, row[0]))
+        conn.commit()
+        print("✅ Migration: 'password' column added to students table.")
+
+    conn.close()
