@@ -27,8 +27,12 @@
     </a>
     <a class="nav-item" onclick="showSection('attendance')" data-section="attendance">
       <i class="ri-calendar-check-line nav-icon"></i><span>Attendance</span>
+    </a>    <a class="nav-item" onclick="showSection('assignments')" data-section="assignments">
+      <i class="ri-file-edit-line nav-icon"></i><span>Assignments</span>
     </a>
-    <a class="nav-item" onclick="showSection('timetable')" data-section="timetable">
+    <a class="nav-item" onclick="showSection('exams')" data-section="exams">
+      <i class="ri-file-paper-2-line nav-icon"></i><span>Exam Results</span>
+    </a>    <a class="nav-item" onclick="showSection('timetable')" data-section="timetable">
       <i class="ri-time-line nav-icon"></i><span>Timetable</span>
     </a>
     <a class="nav-item" onclick="showSection('fees')" data-section="fees">
@@ -39,8 +43,11 @@
     </a>
     <a class="nav-item" onclick="showSection('navigation')" data-section="navigation">
       <i class="ri-map-pin-line nav-icon"></i><span>Navigation</span>
-    </a>
-  </nav>
+    </a>    <a class="nav-item" onclick="showSection('support')" data-section="support">
+      <i class="ri-question-answer-line nav-icon"></i><span>Help & Support</span>
+    </a>    <a class="nav-item" onclick="showSection('settings')" data-section="settings">
+      <i class="ri-settings-4-line nav-icon"></i><span>Settings</span>
+    </a>  </nav>
   <div class="sidebar-footer">
     <button class="btn-logout" onclick="logout()"><i class="ri-logout-box-r-line"></i> Logout</button>
   </div>
@@ -55,7 +62,9 @@
       <input type="text" placeholder="Search across ERP...">
     </div>
     <div class="topbar-actions">
-      <button class="icon-btn"><i class="ri-notification-3-line"></i><span class="badge-dot"></span></button>
+      <button class="icon-btn" id="theme-toggle" onclick="toggleTheme()"><i class="ri-moon-line"></i></button>
+      <button class="icon-btn" onclick="showSection('notifications')"><i class="ri-notification-3-line"></i><span class="badge-dot"></span></button>
+      <button class="icon-btn" onclick="showSection('settings')"><i class="ri-settings-4-line"></i></button>
       <div class="topbar-user">
         <div class="user-avatar"><i class="ri-user-smile-fill"></i></div>
         <div class="user-info">
@@ -138,6 +147,28 @@
       </div>
     </section>
 
+    <!-- ASSIGNMENTS SECTION -->
+    <section id="sec-assignments" class="section">
+      <div class="section-header">
+        <h2 class="erp-title">Active Assignments</h2>
+        <p class="erp-subtitle">Coursework that needs your attention</p>
+      </div>
+      <div id="assignments-content">
+        <div class="loading-spinner"><i class="ri-loader-4-line spin"></i> Loading assignments...</div>
+      </div>
+    </section>
+
+    <!-- EXAMS SECTION -->
+    <section id="sec-exams" class="section">
+      <div class="section-header">
+        <h2 class="erp-title">Examination Results</h2>
+        <p class="erp-subtitle">MST performance overview</p>
+      </div>
+      <div id="exams-content">
+        <div class="loading-spinner"><i class="ri-loader-4-line spin"></i> Loading results...</div>
+      </div>
+    </section>
+
     <!-- TIMETABLE SECTION -->
     <section id="sec-timetable" class="section">
       <div class="section-header flex-between">
@@ -196,6 +227,65 @@
         </div>
       </div>
       <div id="navigation-result"></div>
+    </section>
+
+    <!-- SETTINGS SECTION -->
+    <section id="sec-settings" class="section">
+      <div class="section-header">
+        <h2 class="erp-title">Account Settings</h2>
+        <p class="erp-subtitle">Manage your profile and preferences</p>
+      </div>
+
+      <div class="card erp-card erp-form" style="max-width: 600px;">
+        <div class="card-header">
+          <span><i class="ri-user-settings-fill"></i> Profile Details</span>
+        </div>
+        <div class="settings-form" style="padding: 20px;">
+          <div class="form-group mb-3">
+            <label><i class="ri-user-line"></i> Full Name</label>
+            <input type="text" id="set-name" class="erp-input" disabled />
+          </div>
+          <div class="form-group mb-3">
+            <label><i class="ri-id-card-line"></i> Roll Number</label>
+            <input type="text" id="set-roll" class="erp-input" disabled />
+          </div>
+          <div class="form-group mb-4">
+            <label><i class="ri-lock-password-line"></i> Change Password</label>
+            <input type="password" id="set-password" class="erp-input" placeholder="Leave blank to keep current" />
+          </div>
+          <button class="btn-primary btn-large" onclick="saveStudentSettings()"><i class="ri-save-line"></i> Save Changes</button>
+          <div class="msg-box mt-3" id="set-msg"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HELP & SUPPORT SECTION -->
+    <section id="sec-support" class="section">
+      <div class="section-header">
+        <h2 class="erp-title">Help & Support</h2>
+        <p class="erp-subtitle">Raise a ticket to report issues to the administration</p>
+      </div>
+
+      <div class="split-layout">
+        <div class="card erp-card form-section" style="flex: 1;">
+          <div class="card-header"><span><i class="ri-customer-service-2-line"></i> Create New Ticket</span></div>
+          <div class="form-group mb-3">
+            <label>Subject / Issue Topic</label>
+            <input type="text" id="ticket-subject" class="erp-input" placeholder="e.g., Unable to login to portal">
+          </div>
+          <div class="form-group mb-4">
+            <label>Detailed Description</label>
+            <textarea id="ticket-message" rows="4" class="erp-input" placeholder="Describe your issue in detail..."></textarea>
+          </div>
+          <button class="btn-primary" onclick="submitTicket()"><i class="ri-send-plane-fill"></i> Submit Ticket</button>
+          <div class="msg-box mt-3" id="ticket-msg"></div>
+        </div>
+
+        <div class="card erp-card list-section" style="flex: 1;">
+          <div class="card-header"><span><i class="ri-history-line"></i> My Past Tickets</span></div>
+          <div id="tickets-content" style="max-height: 400px; overflow-y: auto; padding-right: 5px;"></div>
+        </div>
+      </div>
     </section>
 
   </div>

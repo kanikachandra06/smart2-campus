@@ -77,6 +77,34 @@ def init_db():
             to_location   TEXT NOT NULL,
             steps         TEXT NOT NULL
         );
+
+        CREATE TABLE IF NOT EXISTS assignments (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            title       TEXT NOT NULL,
+            description TEXT NOT NULL,
+            due_date    TEXT NOT NULL,
+            posted_on   TEXT NOT NULL,
+            file_path   TEXT
+        );
+
+        CREATE TABLE IF NOT EXISTS exam_results (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            student_id INTEGER NOT NULL,
+            subject    TEXT NOT NULL,
+            mse_marks  REAL DEFAULT 0,
+            ese_marks  REAL DEFAULT 0,
+            FOREIGN KEY (student_id) REFERENCES students(id)
+        );
+
+        CREATE TABLE IF NOT EXISTS support_tickets (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            student_id INTEGER NOT NULL,
+            subject    TEXT NOT NULL,
+            message    TEXT NOT NULL,
+            status     TEXT DEFAULT 'Open',
+            created_at TEXT NOT NULL,
+            FOREIGN KEY (student_id) REFERENCES students(id)
+        );
     """)
 
     # ── SAMPLE STUDENTS ─────────────────────
@@ -228,5 +256,26 @@ def migrate_db():
             cursor.execute("UPDATE students SET password=? WHERE id=?", (hashed, row[0]))
         conn.commit()
         print("✅ Migration: 'password' column added to students table.")
+
+    # Create new tables for assignments and exam results if they don't exist
+    cursor.executescript("""
+        CREATE TABLE IF NOT EXISTS assignments (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            title       TEXT NOT NULL,
+            description TEXT NOT NULL,
+            due_date    TEXT NOT NULL,
+            posted_on   TEXT NOT NULL
+        );
+
+        CREATE TABLE IF NOT EXISTS exam_results (
+            id         INTEGER PRIMARY KEY AUTOINCREMENT,
+            student_id INTEGER NOT NULL,
+            subject    TEXT NOT NULL,
+            mse_marks  REAL DEFAULT 0,
+            ese_marks  REAL DEFAULT 0,
+            FOREIGN KEY (student_id) REFERENCES students(id)
+        );
+    """)
+    conn.commit()
 
     conn.close()

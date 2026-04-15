@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fee Payment Receipt</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f6f8;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+        .receipt-container {
+            background: #fff;
+            max-width: 600px;
+            width: 100%;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+        .header {
+            text-align: center;
+            border-bottom: 2px dashed #ddd;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+        }
+        .header h1 {
+            margin: 0;
+            color: #2c3e50;
+        }
+        .header p {
+            margin: 5px 0 0;
+            color: #7f8c8d;
+        }
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+        .detail-item {
+            font-size: 14px;
+        }
+        .detail-label {
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+        .detail-value {
+            color: #2c3e50;
+            font-weight: bold;
+            display: block;
+            margin-top: 4px;
+            font-size: 16px;
+        }
+        .amount-section {
+            background-color: #f8f9fa;
+            border-radius: 6px;
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .amount-section h2 {
+            margin: 0;
+            font-size: 32px;
+            color: #27ae60;
+        }
+        .amount-section p {
+            margin: 5px 0 0;
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+        .footer {
+            text-align: center;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+            color: #95a5a6;
+            font-size: 12px;
+        }
+        .print-btn {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #3498db;
+            color: white;
+            text-align: center;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: background 0.3s;
+        }
+        .print-btn:hover {
+            background-color: #2980b9;
+        }
+        @media print {
+            .print-btn {
+                display: none;
+            }
+            body {
+                background: white;
+            }
+            .receipt-container {
+                box-shadow: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="receipt-container">
+        <div class="header">
+            <h1>SmartCampus Institute</h1>
+            <p>Fee Payment Receipt</p>
+        </div>
+
+        <div class="details-grid">
+            <div class="detail-item">
+                <span class="detail-label">Receipt Date</span>
+                <span class="detail-value">{{ date }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Status</span>
+                <span class="detail-value" style="color: #27ae60;">Successful / Paid</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Student Name</span>
+                <span class="detail-value">{{ student.name }}</span>
+            </div>
+            <div class="detail-item">
+                <span class="detail-label">Roll Number</span>
+                <span class="detail-value">{{ student.roll }}</span>
+            </div>
+        </div>
+
+        <div class="amount-section">
+            <h2>₹{{ amount_paid }}</h2>
+            <p>Amount Paid</p>
+        </div>
+
+        <div class="details-grid" style="grid-template-columns: 1fr;">
+            <div class="detail-item" style="display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+                <span class="detail-label">Total Course Fee:</span>
+                <span class="detail-value">₹{{ fee.total_fee }}</span>
+            </div>
+            <div class="detail-item" style="display: flex; justify-content: space-between; border-bottom: 1px solid #ddd; padding-bottom: 10px;">
+                <span class="detail-label">Total Paid Till Date (including this payment):</span>
+                <span class="detail-value">₹{{ fee.paid_fee }}</span>
+            </div>
+            <div class="detail-item" style="display: flex; justify-content: space-between; font-size: 16px;">
+                <span class="detail-label">Remaining Balance:</span>
+                <span class="detail-value" style="color: #e74c3c;">₹{{ fee.total_fee - fee.paid_fee }}</span>
+            </div>
+        </div>
+
+        <button class="print-btn" onclick="window.print()">Print Receipt</button>
+
+        <div class="footer">
+            &copy; 2026 SmartCampus Management System. This is a computer-generated receipt and does not require a signature.
+        </div>
+    </div>
+
+</body>
+</html>
